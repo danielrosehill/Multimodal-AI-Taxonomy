@@ -1,0 +1,7 @@
+{
+  "fileType": "multimodal-ai-taxonomy",
+  "outputModality": "text",
+  "operationType": "creation",
+  "description": "Modalities for creating text content from various inputs (placeholder for future expansion)",
+  "modalities": []
+}

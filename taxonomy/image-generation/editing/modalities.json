@@ -1,0 +1,35 @@
+{
+  "fileType": "multimodal-ai-taxonomy",
+  "outputModality": "image",
+  "operationType": "editing",
+  "description": "Modalities for editing and transforming existing image content",
+  "modalities": [
+    {
+      "id": "img-to-img",
+      "name": "Image to Image",
+      "input": {
+        "primary": "image",
+        "secondary": ["text"]
+      },
+      "output": {
+        "primary": "image",
+        "audio": false
+      },
+      "characteristics": {
+        "processType": "transformation",
+        "transformationTypes": ["style-transfer", "enhancement", "editing", "inpainting"]
+      },
+      "metadata": {
+        "maturityLevel": "mature",
+        "commonUseCases": [
+          "Image editing",
+          "Style transfer",
+          "Image enhancement",
+          "Object removal/addition"
+        ],
+        "platforms": ["Replicate", "Stability AI", "Midjourney"],
+        "exampleModels": ["Stable Diffusion img2img", "ControlNet"]
+      }
+    }
+  ]
+}

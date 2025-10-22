@@ -1,0 +1,34 @@
+{
+  "fileType": "multimodal-ai-taxonomy",
+  "outputModality": "image",
+  "operationType": "creation",
+  "description": "Modalities for creating image content from text or other inputs",
+  "modalities": [
+    {
+      "id": "text-to-img",
+      "name": "Text to Image",
+      "input": {
+        "primary": "text",
+        "secondary": []
+      },
+      "output": {
+        "primary": "image",
+        "audio": false
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "generationType": "synthesis"
+      },
+      "metadata": {
+        "maturityLevel": "mature",
+        "commonUseCases": [
+          "Concept art generation",
+          "Product mockups",
+          "Marketing assets"
+        ],
+        "platforms": ["Replicate", "Stability AI", "Midjourney", "DALL-E"],
+        "exampleModels": ["Stable Diffusion", "DALL-E 3", "Midjourney"]
+      }
+    }
+  ]
+}

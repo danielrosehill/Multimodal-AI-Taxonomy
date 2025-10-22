@@ -1,0 +1,60 @@
+{
+  "fileType": "multimodal-ai-taxonomy",
+  "outputModality": "3d-model",
+  "operationType": "creation",
+  "description": "Modalities for creating 3D model content from text, images, or other inputs",
+  "modalities": [
+    {
+      "id": "text-to-3d",
+      "name": "Text to 3D Model",
+      "input": {
+        "primary": "text",
+        "secondary": []
+      },
+      "output": {
+        "primary": "3d-model",
+        "audio": false
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "generationType": "3d-synthesis"
+      },
+      "metadata": {
+        "maturityLevel": "emerging",
+        "commonUseCases": [
+          "3D asset generation",
+          "Rapid prototyping",
+          "Game asset creation"
+        ],
+        "platforms": ["Replicate", "Meshy", "3DFY"],
+        "exampleModels": ["Point-E", "Shap-E", "DreamFusion"]
+      }
+    },
+    {
+      "id": "img-to-3d",
+      "name": "Image to 3D Model",
+      "input": {
+        "primary": "image",
+        "secondary": []
+      },
+      "output": {
+        "primary": "3d-model",
+        "audio": false
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "generationType": "3d-reconstruction"
+      },
+      "metadata": {
+        "maturityLevel": "emerging",
+        "commonUseCases": [
+          "3D reconstruction",
+          "Object digitization",
+          "Asset creation from photos"
+        ],
+        "platforms": ["Replicate", "Meshy", "Luma AI"],
+        "exampleModels": ["Zero-1-to-3", "Wonder3D"]
+      }
+    }
+  ]
+}

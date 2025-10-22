@@ -1,0 +1,63 @@
+{
+  "fileType": "multimodal-ai-taxonomy",
+  "outputModality": "video",
+  "operationType": "editing",
+  "description": "Modalities for editing and transforming existing video content",
+  "modalities": [
+    {
+      "id": "vid-to-vid-no-audio",
+      "name": "Video to Video (No Audio)",
+      "input": {
+        "primary": "video",
+        "secondary": ["text"]
+      },
+      "output": {
+        "primary": "video",
+        "audio": false
+      },
+      "characteristics": {
+        "processType": "transformation",
+        "transformationTypes": ["style-transfer", "motion-modification", "object-editing"],
+        "preserveAudio": false
+      },
+      "metadata": {
+        "maturityLevel": "emerging",
+        "commonUseCases": [
+          "Video style transfer",
+          "Video editing",
+          "Motion manipulation"
+        ],
+        "platforms": ["Replicate", "RunwayML"],
+        "exampleModels": ["Gen-2", "Video ControlNet"]
+      }
+    },
+    {
+      "id": "vid-to-vid-preserve-audio",
+      "name": "Video to Video (Preserve Audio)",
+      "input": {
+        "primary": "video",
+        "secondary": ["text"]
+      },
+      "output": {
+        "primary": "video",
+        "audio": true,
+        "audioType": "original"
+      },
+      "characteristics": {
+        "processType": "transformation",
+        "transformationTypes": ["style-transfer", "motion-modification", "object-editing"],
+        "preserveAudio": true,
+        "audioHandling": "passthrough"
+      },
+      "metadata": {
+        "maturityLevel": "emerging",
+        "commonUseCases": [
+          "Video style transfer with audio",
+          "Content transformation maintaining soundtrack"
+        ],
+        "platforms": ["Replicate", "RunwayML"],
+        "exampleModels": []
+      }
+    }
+  ]
+}

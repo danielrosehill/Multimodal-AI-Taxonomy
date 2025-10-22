@@ -1,0 +1,89 @@
+{
+  "fileType": "multimodal-ai-taxonomy",
+  "outputModality": "audio",
+  "operationType": "creation",
+  "description": "Modalities for creating audio content from text or other inputs",
+  "modalities": [
+    {
+      "id": "text-to-audio",
+      "name": "Text to Audio",
+      "input": {
+        "primary": "text",
+        "secondary": []
+      },
+      "output": {
+        "primary": "audio",
+        "audioType": "general"
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioType": "general",
+        "audioCategories": ["speech", "sound-effects", "music", "ambient"]
+      },
+      "metadata": {
+        "maturityLevel": "mature",
+        "commonUseCases": [
+          "Sound effect generation",
+          "Voiceover creation",
+          "Audio asset production"
+        ],
+        "platforms": ["Replicate", "ElevenLabs", "AudioCraft"],
+        "exampleModels": ["AudioGen", "MusicGen"]
+      }
+    },
+    {
+      "id": "text-to-speech",
+      "name": "Text to Speech",
+      "input": {
+        "primary": "text",
+        "secondary": []
+      },
+      "output": {
+        "primary": "audio",
+        "audioType": "speech"
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioType": "speech",
+        "voiceCloning": false
+      },
+      "metadata": {
+        "maturityLevel": "mature",
+        "commonUseCases": [
+          "Narration",
+          "Accessibility",
+          "Voice assistants"
+        ],
+        "platforms": ["ElevenLabs", "Google Cloud", "Azure", "AWS"],
+        "exampleModels": ["ElevenLabs", "Google WaveNet", "Azure Neural TTS"]
+      }
+    },
+    {
+      "id": "text-to-music",
+      "name": "Text to Music",
+      "input": {
+        "primary": "text",
+        "secondary": []
+      },
+      "output": {
+        "primary": "audio",
+        "audioType": "music"
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioType": "music",
+        "melodic": true
+      },
+      "metadata": {
+        "maturityLevel": "emerging",
+        "commonUseCases": [
+          "Background music generation",
+          "Musical composition",
+          "Soundtrack creation"
+        ],
+        "platforms": ["Replicate", "Stability AI"],
+        "exampleModels": ["MusicGen", "Stable Audio"]
+      }
+    }
+  ]
+}

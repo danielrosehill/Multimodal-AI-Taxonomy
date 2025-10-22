@@ -1,0 +1,66 @@
+{
+  "fileType": "multimodal-ai-taxonomy",
+  "outputModality": "audio",
+  "operationType": "editing",
+  "description": "Modalities for editing and transforming existing audio content",
+  "modalities": [
+    {
+      "id": "audio-to-audio-inpainting",
+      "name": "Audio to Audio (Inpainting)",
+      "input": {
+        "primary": "audio",
+        "secondary": ["text"]
+      },
+      "output": {
+        "primary": "audio",
+        "audioType": "general"
+      },
+      "characteristics": {
+        "processType": "inpainting",
+        "modification": "selective-editing"
+      },
+      "metadata": {
+        "maturityLevel": "emerging",
+        "commonUseCases": [
+          "Audio editing",
+          "Sound design",
+          "Audio restoration"
+        ],
+        "platforms": ["Experimental"],
+        "exampleModels": []
+      }
+    },
+    {
+      "id": "music-to-music-inpainting",
+      "name": "Music to Music (Inpainting)",
+      "input": {
+        "primary": "audio",
+        "secondary": ["text"]
+      },
+      "output": {
+        "primary": "audio",
+        "audioType": "music"
+      },
+      "characteristics": {
+        "processType": "inpainting",
+        "modification": "selective-editing",
+        "melodic": true,
+        "audioSubtype": "music"
+      },
+      "metadata": {
+        "maturityLevel": "experimental",
+        "commonUseCases": [
+          "Music editing",
+          "Compositional modifications",
+          "Arrangement changes"
+        ],
+        "platforms": ["Experimental"],
+        "exampleModels": []
+      },
+      "relationships": {
+        "parent": "audio-to-audio-inpainting",
+        "note": "Music inpainting is a specialized subset of audio inpainting"
+      }
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Multimodal AI Taxonomy Schema",
+  "version": "1.0.0",
+  "description": "Common schema for all modality JSON arrays in the taxonomy. Each modality file should contain an array of modality objects following this schema.",
+
+  "modalitySchema": {
+    "type": "object",
+    "required": ["id", "name", "input", "output", "characteristics", "metadata"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for this modality (kebab-case)",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "name": {
+        "type": "string",
+        "description": "Human-readable name for this modality"
+      },
+      "input": {
+        "type": "object",
+        "required": ["primary"],
+        "properties": {
+          "primary": {
+            "type": "string",
+            "description": "Primary input modality",
+            "enum": ["text", "image", "video", "audio", "music", "3d-model", "lora-model"]
+          },
+          "secondary": {
+            "type": "array",
+            "description": "Additional input modalities that can be provided",
+            "items": {
+              "type": "string",
+              "enum": ["text", "image", "video", "audio", "music", "3d-model", "lora-model"]
+            }
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["primary"],
+        "properties": {
+          "primary": {
+            "type": "string",
+            "description": "Primary output modality",
+            "enum": ["text", "image", "video", "audio", "music", "3d-model"]
+          },
+          "audio": {
+            "type": "boolean",
+            "description": "Whether audio is included in the output (for video outputs)"
+          },
+          "audioType": {
+            "type": "string",
+            "description": "Type of audio in the output",
+            "enum": ["speech", "music", "ambient", "synchronized", "original", "general"]
+          }
+        }
+      },
+      "characteristics": {
+        "type": "object",
+        "description": "Specific characteristics and capabilities of this modality. Fields vary based on modality type.",
+        "properties": {
+          "processType": {
+            "type": "string",
+            "description": "Type of processing being performed",
+            "enum": ["synthesis", "transformation", "inpainting", "editing", "enhancement", "rendering"]
+          },
+          "audioGeneration": {
+            "type": "string",
+            "description": "How audio is generated",
+            "enum": ["none", "synthesized", "text-to-speech", "reference-based"]
+          },
+          "audioPrompting": {
+            "type": "string",
+            "description": "How audio generation is prompted",
+            "enum": ["text-based", "audio-reference", "none"]
+          },
+          "lipSync": {
+            "type": "boolean",
+            "description": "Whether lip sync is supported/generated"
+          },
+          "lipSyncMethod": {
+            "type": "string",
+            "description": "Method used for lip sync",
+            "enum": ["generated-from-text", "audio-driven"]
+          },
+          "motionType": {
+            "type": "string",
+            "description": "Type of motion in video output",
+            "enum": ["general", "facial", "audio-driven", "audio-reactive", "guided", "camera-path"]
+          },
+          "audioCharacteristics": {
+            "type": "array",
+            "description": "Specific characteristics of generated audio",
+            "items": {
+              "type": "string",
+              "enum": ["background", "environmental", "atmospheric", "melodic", "rhythmic"]
+            }
+          },
+          "transformationTypes": {
+            "type": "array",
+            "description": "Types of transformations supported",
+            "items": {
+              "type": "string",
+              "enum": ["style-transfer", "enhancement", "editing", "inpainting", "motion-modification", "object-editing"]
+            }
+          },
+          "preserveAudio": {
+            "type": "boolean",
+            "description": "Whether original audio is preserved in video transformations"
+          },
+          "audioHandling": {
+            "type": "string",
+            "description": "How audio is handled during processing",
+            "enum": ["passthrough", "removed", "generated", "modified"]
+          },
+          "characterReference": {
+            "type": "string",
+            "description": "Method for character reference/consistency",
+            "enum": ["lora", "image", "video"]
+          },
+          "audioVideoSync": {
+            "type": "boolean",
+            "description": "Whether audio and video are synchronized/coherent"
+          },
+          "audioVisualization": {
+            "type": "boolean",
+            "description": "Whether visuals are generated from audio"
+          },
+          "audioType": {
+            "type": "string",
+            "description": "Type of audio output",
+            "enum": ["speech", "music", "ambient", "general", "sound-effects"]
+          },
+          "audioCategories": {
+            "type": "array",
+            "description": "Categories of audio that can be generated",
+            "items": {
+              "type": "string",
+              "enum": ["speech", "sound-effects", "music", "ambient"]
+            }
+          },
+          "voiceCloning": {
+            "type": "boolean",
+            "description": "Whether voice cloning is supported"
+          },
+          "melodic": {
+            "type": "boolean",
+            "description": "Whether output is melodic (for music/audio)"
+          },
+          "audioSubtype": {
+            "type": "string",
+            "description": "Specific subtype of audio",
+            "enum": ["music", "speech", "effects", "ambient"]
+          },
+          "modification": {
+            "type": "string",
+            "description": "Type of modification being performed",
+            "enum": ["selective-editing", "enhancement", "restoration", "transformation"]
+          },
+          "generationType": {
+            "type": "string",
+            "description": "Type of generation process",
+            "enum": ["synthesis", "3d-synthesis", "3d-reconstruction"]
+          },
+          "renderType": {
+            "type": "string",
+            "description": "Type of rendering process",
+            "enum": ["3d-rendering", "2d-rendering"]
+          },
+          "guidanceType": {
+            "type": "string",
+            "description": "Type of guidance provided to the model",
+            "enum": ["text-only", "text-and-visual", "audio-driven", "multimodal"]
+          }
+        }
+      },
+      "metadata": {
+        "type": "object",
+        "required": ["maturityLevel", "commonUseCases"],
+        "properties": {
+          "maturityLevel": {
+            "type": "string",
+            "description": "How established/stable this modality is",
+            "enum": ["experimental", "emerging", "mature"]
+          },
+          "commonUseCases": {
+            "type": "array",
+            "description": "Common use cases for this modality",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "platforms": {
+            "type": "array",
+            "description": "Platforms/services that support this modality",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exampleModels": {
+            "type": "array",
+            "description": "Example models that implement this modality",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "relationships": {
+        "type": "object",
+        "description": "Relationships to other modalities (optional)",
+        "properties": {
+          "parent": {
+            "type": "string",
+            "description": "Parent modality ID if this is a specialization"
+          },
+          "children": {
+            "type": "array",
+            "description": "Child modality IDs that specialize this modality",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related": {
+            "type": "array",
+            "description": "Related modality IDs",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string",
+            "description": "Additional notes about the relationship"
+          }
+        }
+      }
+    }
+  },
+
+  "fileStructure": {
+    "description": "Each modality JSON file should be an object with metadata and an array of modalities",
+    "type": "object",
+    "required": ["fileType", "outputModality", "operationType", "modalities"],
+    "properties": {
+      "fileType": {
+        "type": "string",
+        "const": "multimodal-ai-taxonomy",
+        "description": "Identifier for this file type"
+      },
+      "outputModality": {
+        "type": "string",
+        "description": "The primary output modality this file describes",
+        "enum": ["video", "audio", "image", "text", "3d-model"]
+      },
+      "operationType": {
+        "type": "string",
+        "description": "Whether this file describes creation or editing operations",
+        "enum": ["creation", "editing"]
+      },
+      "description": {
+        "type": "string",
+        "description": "Human-readable description of what this file contains"
+      },
+      "modalities": {
+        "type": "array",
+        "description": "Array of modality objects following the modalitySchema",
+        "items": {
+          "$ref": "#/modalitySchema"
+        }
+      }
+    }
+  },
+
+  "usageInstructions": {
+    "description": "Instructions for AI agents working with this taxonomy",
+    "guidelines": [
+      "Each JSON file in the taxonomy represents a collection of related modalities",
+      "All modality objects must follow the modalitySchema defined above",
+      "Files are organized by output modality (video-generation, audio-generation, etc.)",
+      "Within each modality folder, files are separated into creation/ and editing/ subfolders",
+      "Creation: Generating content from scratch (text-to-video, image-to-video, etc.)",
+      "Editing: Modifying existing content (video-to-video, audio-to-audio, image-to-image, etc.)",
+      "For multimodal inputs, file placement is determined by OUTPUT modality",
+      "The characteristics object is flexible - use appropriate fields for each modality type",
+      "Maintain consistent IDs using kebab-case format",
+      "Add new enum values to the schema as new modality types emerge"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "fileType": "multimodal-ai-taxonomy",
+  "outputModality": "text",
+  "operationType": "editing",
+  "description": "Modalities for editing and transforming existing text content (placeholder for future expansion)",
+  "modalities": []
+}

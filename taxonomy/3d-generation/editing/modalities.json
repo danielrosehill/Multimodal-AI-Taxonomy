@@ -1,0 +1,7 @@
+{
+  "fileType": "multimodal-ai-taxonomy",
+  "outputModality": "3d-model",
+  "operationType": "editing",
+  "description": "Modalities for editing and transforming existing 3D model content (placeholder for future expansion)",
+  "modalities": []
+}

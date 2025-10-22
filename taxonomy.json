@@ -1,0 +1,720 @@
+{
+  "version": "0.1.0",
+  "lastUpdated": "2025-10-22",
+  "description": "Comprehensive taxonomy of multimodal AI model capabilities, mapping input modalities to output modalities with fine-grained distinctions",
+  "taxonomy": {
+    "modalities": [
+      {
+        "id": "img-to-vid-no-audio",
+        "name": "Image to Video (No Audio)",
+        "category": "image-to-video",
+        "input": {
+          "primary": "image",
+          "secondary": []
+        },
+        "output": {
+          "primary": "video",
+          "audio": false
+        },
+        "characteristics": {
+          "audioGeneration": "none",
+          "lipSync": false,
+          "motionType": "general"
+        },
+        "metadata": {
+          "maturityLevel": "mature",
+          "commonUseCases": [
+            "Static image animation",
+            "Product visualization",
+            "Concept previsualization"
+          ],
+          "platforms": ["Replicate", "FAL AI", "Stability AI"],
+          "exampleModels": ["Stable Video Diffusion", "AnimateDiff"]
+        }
+      },
+      {
+        "id": "img-to-vid-ambient-audio",
+        "name": "Image to Video (Ambient Audio)",
+        "category": "image-to-video",
+        "input": {
+          "primary": "image",
+          "secondary": ["text"]
+        },
+        "output": {
+          "primary": "video",
+          "audio": true,
+          "audioType": "ambient"
+        },
+        "characteristics": {
+          "audioGeneration": "synthesized",
+          "audioPrompting": "text-based",
+          "lipSync": false,
+          "motionType": "general",
+          "audioCharacteristics": ["background", "environmental", "atmospheric"]
+        },
+        "metadata": {
+          "maturityLevel": "emerging",
+          "commonUseCases": [
+            "Scene ambiance creation",
+            "Marketplace atmosphere",
+            "Environmental storytelling"
+          ],
+          "platforms": ["FAL AI", "Experimental"],
+          "exampleModels": []
+        }
+      },
+      {
+        "id": "img-to-vid-lipsync-text",
+        "name": "Image to Video (Lip Sync from Text)",
+        "category": "image-to-video",
+        "input": {
+          "primary": "image",
+          "secondary": ["text"]
+        },
+        "output": {
+          "primary": "video",
+          "audio": true,
+          "audioType": "speech"
+        },
+        "characteristics": {
+          "audioGeneration": "text-to-speech",
+          "audioPrompting": "text-based",
+          "lipSync": true,
+          "lipSyncMethod": "generated-from-text",
+          "motionType": "facial"
+        },
+        "metadata": {
+          "maturityLevel": "mature",
+          "commonUseCases": [
+            "Avatar creation",
+            "Character animation from portrait",
+            "Marketing personalization"
+          ],
+          "platforms": ["Replicate", "FAL AI", "HeyGen"],
+          "exampleModels": ["Wav2Lip", "SadTalker", "DreamTalk"]
+        }
+      },
+      {
+        "id": "img-to-vid-lipsync-audio",
+        "name": "Image to Video (Lip Sync from Audio)",
+        "category": "image-to-video",
+        "input": {
+          "primary": "image",
+          "secondary": ["audio"]
+        },
+        "output": {
+          "primary": "video",
+          "audio": true,
+          "audioType": "speech"
+        },
+        "characteristics": {
+          "audioGeneration": "reference-based",
+          "audioPrompting": "audio-reference",
+          "lipSync": true,
+          "lipSyncMethod": "audio-driven",
+          "motionType": "facial"
+        },
+        "metadata": {
+          "maturityLevel": "mature",
+          "commonUseCases": [
+            "Voice cloning with video",
+            "Dubbing and localization",
+            "Podcast video generation"
+          ],
+          "platforms": ["Replicate", "FAL AI"],
+          "exampleModels": ["Wav2Lip", "SadTalker"]
+        }
+      },
+      {
+        "id": "img-to-vid-lipsync-lora",
+        "name": "Image to Video (Lip Sync with LoRA Character)",
+        "category": "image-to-video",
+        "input": {
+          "primary": "image",
+          "secondary": ["text", "lora-model"]
+        },
+        "output": {
+          "primary": "video",
+          "audio": true,
+          "audioType": "speech"
+        },
+        "characteristics": {
+          "audioGeneration": "text-to-speech",
+          "audioPrompting": "text-based",
+          "lipSync": true,
+          "lipSyncMethod": "generated-from-text",
+          "characterReference": "lora",
+          "motionType": "facial"
+        },
+        "metadata": {
+          "maturityLevel": "experimental",
+          "commonUseCases": [
+            "Consistent character animation",
+            "Brand mascot videos",
+            "Personalized avatars"
+          ],
+          "platforms": ["Specialized services"],
+          "exampleModels": []
+        }
+      },
+      {
+        "id": "text-to-img",
+        "name": "Text to Image",
+        "category": "text-to-image",
+        "input": {
+          "primary": "text",
+          "secondary": []
+        },
+        "output": {
+          "primary": "image",
+          "audio": false
+        },
+        "characteristics": {
+          "generationType": "synthesis"
+        },
+        "metadata": {
+          "maturityLevel": "mature",
+          "commonUseCases": [
+            "Concept art generation",
+            "Product mockups",
+            "Marketing assets"
+          ],
+          "platforms": ["Replicate", "Stability AI", "Midjourney", "DALL-E"],
+          "exampleModels": ["Stable Diffusion", "DALL-E 3", "Midjourney"]
+        }
+      },
+      {
+        "id": "text-to-vid-no-audio",
+        "name": "Text to Video (No Audio)",
+        "category": "text-to-video",
+        "input": {
+          "primary": "text",
+          "secondary": []
+        },
+        "output": {
+          "primary": "video",
+          "audio": false
+        },
+        "characteristics": {
+          "audioGeneration": "none",
+          "motionType": "general"
+        },
+        "metadata": {
+          "maturityLevel": "emerging",
+          "commonUseCases": [
+            "Concept visualization",
+            "Storyboarding",
+            "Creative exploration"
+          ],
+          "platforms": ["Replicate", "FAL AI", "RunwayML"],
+          "exampleModels": ["ModelScope", "ZeroScope"]
+        }
+      },
+      {
+        "id": "text-to-vid-with-audio",
+        "name": "Text to Video (With Audio)",
+        "category": "text-to-video",
+        "input": {
+          "primary": "text",
+          "secondary": []
+        },
+        "output": {
+          "primary": "video",
+          "audio": true,
+          "audioType": "synchronized"
+        },
+        "characteristics": {
+          "audioGeneration": "synthesized",
+          "audioPrompting": "text-based",
+          "audioVideoSync": true,
+          "motionType": "general"
+        },
+        "metadata": {
+          "maturityLevel": "experimental",
+          "commonUseCases": [
+            "Complete scene generation",
+            "Multimedia storytelling"
+          ],
+          "platforms": ["Experimental"],
+          "exampleModels": []
+        }
+      },
+      {
+        "id": "text-to-audio",
+        "name": "Text to Audio",
+        "category": "text-to-audio",
+        "input": {
+          "primary": "text",
+          "secondary": []
+        },
+        "output": {
+          "primary": "audio",
+          "audioType": "general"
+        },
+        "characteristics": {
+          "audioType": "general",
+          "audioCategories": ["speech", "sound-effects", "music", "ambient"]
+        },
+        "metadata": {
+          "maturityLevel": "mature",
+          "commonUseCases": [
+            "Sound effect generation",
+            "Voiceover creation",
+            "Audio asset production"
+          ],
+          "platforms": ["Replicate", "ElevenLabs", "AudioCraft"],
+          "exampleModels": ["AudioGen", "MusicGen"]
+        }
+      },
+      {
+        "id": "text-to-speech",
+        "name": "Text to Speech",
+        "category": "text-to-audio",
+        "input": {
+          "primary": "text",
+          "secondary": []
+        },
+        "output": {
+          "primary": "audio",
+          "audioType": "speech"
+        },
+        "characteristics": {
+          "audioType": "speech",
+          "voiceCloning": false
+        },
+        "metadata": {
+          "maturityLevel": "mature",
+          "commonUseCases": [
+            "Narration",
+            "Accessibility",
+            "Voice assistants"
+          ],
+          "platforms": ["ElevenLabs", "Google Cloud", "Azure", "AWS"],
+          "exampleModels": ["ElevenLabs", "Google WaveNet", "Azure Neural TTS"]
+        }
+      },
+      {
+        "id": "text-to-music",
+        "name": "Text to Music",
+        "category": "text-to-audio",
+        "input": {
+          "primary": "text",
+          "secondary": []
+        },
+        "output": {
+          "primary": "audio",
+          "audioType": "music"
+        },
+        "characteristics": {
+          "audioType": "music",
+          "melodic": true
+        },
+        "metadata": {
+          "maturityLevel": "emerging",
+          "commonUseCases": [
+            "Background music generation",
+            "Musical composition",
+            "Soundtrack creation"
+          ],
+          "platforms": ["Replicate", "Stability AI"],
+          "exampleModels": ["MusicGen", "Stable Audio"]
+        }
+      },
+      {
+        "id": "audio-to-audio-inpainting",
+        "name": "Audio to Audio (Inpainting)",
+        "category": "audio-to-audio",
+        "input": {
+          "primary": "audio",
+          "secondary": ["text"]
+        },
+        "output": {
+          "primary": "audio",
+          "audioType": "general"
+        },
+        "characteristics": {
+          "processType": "inpainting",
+          "modification": "selective-editing"
+        },
+        "metadata": {
+          "maturityLevel": "emerging",
+          "commonUseCases": [
+            "Audio editing",
+            "Sound design",
+            "Audio restoration"
+          ],
+          "platforms": ["Experimental"],
+          "exampleModels": []
+        }
+      },
+      {
+        "id": "music-to-music-inpainting",
+        "name": "Music to Music (Inpainting)",
+        "category": "audio-to-audio",
+        "input": {
+          "primary": "audio",
+          "secondary": ["text"]
+        },
+        "output": {
+          "primary": "audio",
+          "audioType": "music"
+        },
+        "characteristics": {
+          "processType": "inpainting",
+          "modification": "selective-editing",
+          "melodic": true,
+          "audioSubtype": "music"
+        },
+        "metadata": {
+          "maturityLevel": "experimental",
+          "commonUseCases": [
+            "Music editing",
+            "Compositional modifications",
+            "Arrangement changes"
+          ],
+          "platforms": ["Experimental"],
+          "exampleModels": []
+        },
+        "relationships": {
+          "parent": "audio-to-audio-inpainting",
+          "note": "Music inpainting is a specialized subset of audio inpainting"
+        }
+      },
+      {
+        "id": "img-to-img",
+        "name": "Image to Image",
+        "category": "image-to-image",
+        "input": {
+          "primary": "image",
+          "secondary": ["text"]
+        },
+        "output": {
+          "primary": "image",
+          "audio": false
+        },
+        "characteristics": {
+          "processType": "transformation",
+          "transformationTypes": ["style-transfer", "enhancement", "editing", "inpainting"]
+        },
+        "metadata": {
+          "maturityLevel": "mature",
+          "commonUseCases": [
+            "Image editing",
+            "Style transfer",
+            "Image enhancement",
+            "Object removal/addition"
+          ],
+          "platforms": ["Replicate", "Stability AI", "Midjourney"],
+          "exampleModels": ["Stable Diffusion img2img", "ControlNet"]
+        }
+      },
+      {
+        "id": "vid-to-vid-no-audio",
+        "name": "Video to Video (No Audio)",
+        "category": "video-to-video",
+        "input": {
+          "primary": "video",
+          "secondary": ["text"]
+        },
+        "output": {
+          "primary": "video",
+          "audio": false
+        },
+        "characteristics": {
+          "processType": "transformation",
+          "transformationTypes": ["style-transfer", "motion-modification", "object-editing"],
+          "preserveAudio": false
+        },
+        "metadata": {
+          "maturityLevel": "emerging",
+          "commonUseCases": [
+            "Video style transfer",
+            "Video editing",
+            "Motion manipulation"
+          ],
+          "platforms": ["Replicate", "RunwayML"],
+          "exampleModels": ["Gen-2", "Video ControlNet"]
+        }
+      },
+      {
+        "id": "vid-to-vid-preserve-audio",
+        "name": "Video to Video (Preserve Audio)",
+        "category": "video-to-video",
+        "input": {
+          "primary": "video",
+          "secondary": ["text"]
+        },
+        "output": {
+          "primary": "video",
+          "audio": true,
+          "audioType": "original"
+        },
+        "characteristics": {
+          "processType": "transformation",
+          "transformationTypes": ["style-transfer", "motion-modification", "object-editing"],
+          "preserveAudio": true,
+          "audioHandling": "passthrough"
+        },
+        "metadata": {
+          "maturityLevel": "emerging",
+          "commonUseCases": [
+            "Video style transfer with audio",
+            "Content transformation maintaining soundtrack"
+          ],
+          "platforms": ["Replicate", "RunwayML"],
+          "exampleModels": []
+        }
+      },
+      {
+        "id": "audio-to-vid",
+        "name": "Audio to Video",
+        "category": "audio-to-video",
+        "input": {
+          "primary": "audio",
+          "secondary": ["text"]
+        },
+        "output": {
+          "primary": "video",
+          "audio": true,
+          "audioType": "original"
+        },
+        "characteristics": {
+          "audioVisualization": true,
+          "motionType": "audio-reactive"
+        },
+        "metadata": {
+          "maturityLevel": "experimental",
+          "commonUseCases": [
+            "Music visualization",
+            "Audio-reactive art",
+            "Podcast video generation"
+          ],
+          "platforms": ["Experimental"],
+          "exampleModels": []
+        }
+      },
+      {
+        "id": "multimodal-img-audio-to-vid",
+        "name": "Image + Audio to Video",
+        "category": "multimodal-to-video",
+        "input": {
+          "primary": "image",
+          "secondary": ["audio"]
+        },
+        "output": {
+          "primary": "video",
+          "audio": true,
+          "audioType": "original"
+        },
+        "characteristics": {
+          "audioGeneration": "reference-based",
+          "motionType": "audio-driven",
+          "lipSync": false
+        },
+        "metadata": {
+          "maturityLevel": "experimental",
+          "commonUseCases": [
+            "Audio-driven animation",
+            "Dance video generation",
+            "Music-driven motion"
+          ],
+          "platforms": ["Experimental"],
+          "exampleModels": []
+        }
+      },
+      {
+        "id": "multimodal-text-img-to-vid",
+        "name": "Text + Image to Video",
+        "category": "multimodal-to-video",
+        "input": {
+          "primary": "text",
+          "secondary": ["image"]
+        },
+        "output": {
+          "primary": "video",
+          "audio": false
+        },
+        "characteristics": {
+          "guidanceType": "text-and-visual",
+          "motionType": "guided"
+        },
+        "metadata": {
+          "maturityLevel": "emerging",
+          "commonUseCases": [
+            "Guided video generation",
+            "Controlled animation",
+            "Reference-based video creation"
+          ],
+          "platforms": ["Replicate", "FAL AI"],
+          "exampleModels": ["AnimateDiff with ControlNet"]
+        }
+      },
+      {
+        "id": "3d-to-vid",
+        "name": "3D Model to Video",
+        "category": "3d-to-video",
+        "input": {
+          "primary": "3d-model",
+          "secondary": []
+        },
+        "output": {
+          "primary": "video",
+          "audio": false
+        },
+        "characteristics": {
+          "renderType": "3d-rendering",
+          "motionType": "camera-path"
+        },
+        "metadata": {
+          "maturityLevel": "mature",
+          "commonUseCases": [
+            "3D visualization",
+            "Product rendering",
+            "Architectural visualization"
+          ],
+          "platforms": ["Blender", "Unreal Engine", "Unity"],
+          "exampleModels": []
+        }
+      },
+      {
+        "id": "text-to-3d",
+        "name": "Text to 3D Model",
+        "category": "text-to-3d",
+        "input": {
+          "primary": "text",
+          "secondary": []
+        },
+        "output": {
+          "primary": "3d-model",
+          "audio": false
+        },
+        "characteristics": {
+          "generationType": "3d-synthesis"
+        },
+        "metadata": {
+          "maturityLevel": "emerging",
+          "commonUseCases": [
+            "3D asset generation",
+            "Rapid prototyping",
+            "Game asset creation"
+          ],
+          "platforms": ["Replicate", "Meshy", "3DFY"],
+          "exampleModels": ["Point-E", "Shap-E", "DreamFusion"]
+        }
+      },
+      {
+        "id": "img-to-3d",
+        "name": "Image to 3D Model",
+        "category": "image-to-3d",
+        "input": {
+          "primary": "image",
+          "secondary": []
+        },
+        "output": {
+          "primary": "3d-model",
+          "audio": false
+        },
+        "characteristics": {
+          "generationType": "3d-reconstruction"
+        },
+        "metadata": {
+          "maturityLevel": "emerging",
+          "commonUseCases": [
+            "3D reconstruction",
+            "Object digitization",
+            "Asset creation from photos"
+          ],
+          "platforms": ["Replicate", "Meshy", "Luma AI"],
+          "exampleModels": ["Zero-1-to-3", "Wonder3D"]
+        }
+      }
+    ],
+    "categories": [
+      {
+        "id": "image-to-video",
+        "name": "Image to Video",
+        "description": "Models that generate video content from still images, with varying audio capabilities"
+      },
+      {
+        "id": "text-to-image",
+        "name": "Text to Image",
+        "description": "Models that generate images from text descriptions"
+      },
+      {
+        "id": "text-to-video",
+        "name": "Text to Video",
+        "description": "Models that generate video from text descriptions"
+      },
+      {
+        "id": "text-to-audio",
+        "name": "Text to Audio",
+        "description": "Models that generate audio (speech, music, sound effects) from text"
+      },
+      {
+        "id": "audio-to-audio",
+        "name": "Audio to Audio",
+        "description": "Models that transform or modify audio, including inpainting and editing"
+      },
+      {
+        "id": "image-to-image",
+        "name": "Image to Image",
+        "description": "Models that transform or modify images"
+      },
+      {
+        "id": "video-to-video",
+        "name": "Video to Video",
+        "description": "Models that transform or modify videos"
+      },
+      {
+        "id": "audio-to-video",
+        "name": "Audio to Video",
+        "description": "Models that generate video from audio input"
+      },
+      {
+        "id": "multimodal-to-video",
+        "name": "Multimodal to Video",
+        "description": "Models that combine multiple input modalities to generate video"
+      },
+      {
+        "id": "3d-to-video",
+        "name": "3D to Video",
+        "description": "Models that render video from 3D models"
+      },
+      {
+        "id": "text-to-3d",
+        "name": "Text to 3D",
+        "description": "Models that generate 3D models from text"
+      },
+      {
+        "id": "image-to-3d",
+        "name": "Image to 3D",
+        "description": "Models that generate 3D models from images"
+      }
+    ]
+  },
+  "filteringGuide": {
+    "description": "Guide for filtering modalities based on specific requirements",
+    "examples": [
+      {
+        "useCase": "Lip Sync Video from Prompt",
+        "requiredCharacteristics": {
+          "category": "image-to-video",
+          "output.audio": true,
+          "characteristics.lipSync": true,
+          "characteristics.audioPrompting": "text-based"
+        },
+        "matchingModalities": ["img-to-vid-lipsync-text"]
+      },
+      {
+        "useCase": "Ambient Scene Generation",
+        "requiredCharacteristics": {
+          "category": "image-to-video",
+          "output.audio": true,
+          "output.audioType": "ambient",
+          "characteristics.audioCharacteristics": ["background", "environmental"]
+        },
+        "matchingModalities": ["img-to-vid-ambient-audio"]
+      }
+    ]
+  }
+}

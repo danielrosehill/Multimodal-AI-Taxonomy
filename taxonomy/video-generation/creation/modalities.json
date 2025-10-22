@@ -1,0 +1,328 @@
+{
+  "fileType": "multimodal-ai-taxonomy",
+  "outputModality": "video",
+  "operationType": "creation",
+  "description": "Modalities for creating video content from various input types (text, images, audio, 3D models)",
+  "modalities": [
+    {
+      "id": "img-to-vid-no-audio",
+      "name": "Image to Video (No Audio)",
+      "input": {
+        "primary": "image",
+        "secondary": []
+      },
+      "output": {
+        "primary": "video",
+        "audio": false
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioGeneration": "none",
+        "lipSync": false,
+        "motionType": "general"
+      },
+      "metadata": {
+        "maturityLevel": "mature",
+        "commonUseCases": [
+          "Static image animation",
+          "Product visualization",
+          "Concept previsualization"
+        ],
+        "platforms": ["Replicate", "FAL AI", "Stability AI"],
+        "exampleModels": ["Stable Video Diffusion", "AnimateDiff"]
+      }
+    },
+    {
+      "id": "img-to-vid-ambient-audio",
+      "name": "Image to Video (Ambient Audio)",
+      "input": {
+        "primary": "image",
+        "secondary": ["text"]
+      },
+      "output": {
+        "primary": "video",
+        "audio": true,
+        "audioType": "ambient"
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioGeneration": "synthesized",
+        "audioPrompting": "text-based",
+        "lipSync": false,
+        "motionType": "general",
+        "audioCharacteristics": ["background", "environmental", "atmospheric"]
+      },
+      "metadata": {
+        "maturityLevel": "emerging",
+        "commonUseCases": [
+          "Scene ambiance creation",
+          "Marketplace atmosphere",
+          "Environmental storytelling"
+        ],
+        "platforms": ["FAL AI", "Experimental"],
+        "exampleModels": []
+      }
+    },
+    {
+      "id": "img-to-vid-lipsync-text",
+      "name": "Image to Video (Lip Sync from Text)",
+      "input": {
+        "primary": "image",
+        "secondary": ["text"]
+      },
+      "output": {
+        "primary": "video",
+        "audio": true,
+        "audioType": "speech"
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioGeneration": "text-to-speech",
+        "audioPrompting": "text-based",
+        "lipSync": true,
+        "lipSyncMethod": "generated-from-text",
+        "motionType": "facial"
+      },
+      "metadata": {
+        "maturityLevel": "mature",
+        "commonUseCases": [
+          "Avatar creation",
+          "Character animation from portrait",
+          "Marketing personalization"
+        ],
+        "platforms": ["Replicate", "FAL AI", "HeyGen"],
+        "exampleModels": ["Wav2Lip", "SadTalker", "DreamTalk"]
+      }
+    },
+    {
+      "id": "img-to-vid-lipsync-audio",
+      "name": "Image to Video (Lip Sync from Audio)",
+      "input": {
+        "primary": "image",
+        "secondary": ["audio"]
+      },
+      "output": {
+        "primary": "video",
+        "audio": true,
+        "audioType": "speech"
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioGeneration": "reference-based",
+        "audioPrompting": "audio-reference",
+        "lipSync": true,
+        "lipSyncMethod": "audio-driven",
+        "motionType": "facial"
+      },
+      "metadata": {
+        "maturityLevel": "mature",
+        "commonUseCases": [
+          "Voice cloning with video",
+          "Dubbing and localization",
+          "Podcast video generation"
+        ],
+        "platforms": ["Replicate", "FAL AI"],
+        "exampleModels": ["Wav2Lip", "SadTalker"]
+      }
+    },
+    {
+      "id": "img-to-vid-lipsync-lora",
+      "name": "Image to Video (Lip Sync with LoRA Character)",
+      "input": {
+        "primary": "image",
+        "secondary": ["text", "lora-model"]
+      },
+      "output": {
+        "primary": "video",
+        "audio": true,
+        "audioType": "speech"
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioGeneration": "text-to-speech",
+        "audioPrompting": "text-based",
+        "lipSync": true,
+        "lipSyncMethod": "generated-from-text",
+        "characterReference": "lora",
+        "motionType": "facial"
+      },
+      "metadata": {
+        "maturityLevel": "experimental",
+        "commonUseCases": [
+          "Consistent character animation",
+          "Brand mascot videos",
+          "Personalized avatars"
+        ],
+        "platforms": ["Specialized services"],
+        "exampleModels": []
+      }
+    },
+    {
+      "id": "text-to-vid-no-audio",
+      "name": "Text to Video (No Audio)",
+      "input": {
+        "primary": "text",
+        "secondary": []
+      },
+      "output": {
+        "primary": "video",
+        "audio": false
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioGeneration": "none",
+        "motionType": "general"
+      },
+      "metadata": {
+        "maturityLevel": "emerging",
+        "commonUseCases": [
+          "Concept visualization",
+          "Storyboarding",
+          "Creative exploration"
+        ],
+        "platforms": ["Replicate", "FAL AI", "RunwayML"],
+        "exampleModels": ["ModelScope", "ZeroScope"]
+      }
+    },
+    {
+      "id": "text-to-vid-with-audio",
+      "name": "Text to Video (With Audio)",
+      "input": {
+        "primary": "text",
+        "secondary": []
+      },
+      "output": {
+        "primary": "video",
+        "audio": true,
+        "audioType": "synchronized"
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioGeneration": "synthesized",
+        "audioPrompting": "text-based",
+        "audioVideoSync": true,
+        "motionType": "general"
+      },
+      "metadata": {
+        "maturityLevel": "experimental",
+        "commonUseCases": [
+          "Complete scene generation",
+          "Multimedia storytelling"
+        ],
+        "platforms": ["Experimental"],
+        "exampleModels": []
+      }
+    },
+    {
+      "id": "audio-to-vid",
+      "name": "Audio to Video",
+      "input": {
+        "primary": "audio",
+        "secondary": ["text"]
+      },
+      "output": {
+        "primary": "video",
+        "audio": true,
+        "audioType": "original"
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioVisualization": true,
+        "motionType": "audio-reactive"
+      },
+      "metadata": {
+        "maturityLevel": "experimental",
+        "commonUseCases": [
+          "Music visualization",
+          "Audio-reactive art",
+          "Podcast video generation"
+        ],
+        "platforms": ["Experimental"],
+        "exampleModels": []
+      }
+    },
+    {
+      "id": "multimodal-img-audio-to-vid",
+      "name": "Image + Audio to Video",
+      "input": {
+        "primary": "image",
+        "secondary": ["audio"]
+      },
+      "output": {
+        "primary": "video",
+        "audio": true,
+        "audioType": "original"
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "audioGeneration": "reference-based",
+        "motionType": "audio-driven",
+        "lipSync": false
+      },
+      "metadata": {
+        "maturityLevel": "experimental",
+        "commonUseCases": [
+          "Audio-driven animation",
+          "Dance video generation",
+          "Music-driven motion"
+        ],
+        "platforms": ["Experimental"],
+        "exampleModels": []
+      }
+    },
+    {
+      "id": "multimodal-text-img-to-vid",
+      "name": "Text + Image to Video",
+      "input": {
+        "primary": "text",
+        "secondary": ["image"]
+      },
+      "output": {
+        "primary": "video",
+        "audio": false
+      },
+      "characteristics": {
+        "processType": "synthesis",
+        "guidanceType": "text-and-visual",
+        "motionType": "guided"
+      },
+      "metadata": {
+        "maturityLevel": "emerging",
+        "commonUseCases": [
+          "Guided video generation",
+          "Controlled animation",
+          "Reference-based video creation"
+        ],
+        "platforms": ["Replicate", "FAL AI"],
+        "exampleModels": ["AnimateDiff with ControlNet"]
+      }
+    },
+    {
+      "id": "3d-to-vid",
+      "name": "3D Model to Video",
+      "input": {
+        "primary": "3d-model",
+        "secondary": []
+      },
+      "output": {
+        "primary": "video",
+        "audio": false
+      },
+      "characteristics": {
+        "processType": "rendering",
+        "renderType": "3d-rendering",
+        "motionType": "camera-path"
+      },
+      "metadata": {
+        "maturityLevel": "mature",
+        "commonUseCases": [
+          "3D visualization",
+          "Product rendering",
+          "Architectural visualization"
+        ],
+        "platforms": ["Blender", "Unreal Engine", "Unity"],
+        "exampleModels": []
+      }
+    }
+  ]
+}
